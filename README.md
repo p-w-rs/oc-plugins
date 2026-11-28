@@ -24,19 +24,20 @@ itself works.
 
 ## Install
 
-You need the current OpenCode (2.4.2; CLI or Desktop), [Pixi](https://pixi.sh)
-(`curl -fsSL https://pixi.sh/install.sh | sh`) and git, on macOS or Linux.
+You need only the current OpenCode (2.4.2; CLI or Desktop) and [Pixi](https://pixi.sh)
+(`curl -fsSL https://pixi.sh/install.sh | sh`), on macOS or Linux. Everything else, git included,
+comes from conda-forge through Pixi.
 
 ```sh
-git clone https://github.com/p-w-rs/oc-plugins.git
+pixi exec git clone https://github.com/p-w-rs/oc-plugins.git   # git from conda-forge
 oc-plugins/install.sh            # pick plugins from a list
 oc-plugins/install.sh all        # or name them: oc-plugins/install.sh github azure
 ```
 
 Each plugin is cloned next to `oc-plugins/`, tested, and installed as a
-verified snapshot into your OpenCode config (`~/.config/opencode`). Then restart
-OpenCode (or `/reload`) and add your accounts under **Settings**, or simply ask
-your agent, e.g. "connect my GitHub account" or "set up Jira for acme.atlassian.net".
+verified snapshot into your OpenCode config (`~/.config/opencode`). OpenCode picks
+up the changes by itself (or use `/reload`); then add your accounts under **Settings**,
+or simply ask your agent, e.g. "connect my GitHub account" or "set up Jira for acme.atlassian.net".
 
 For oc-claude, run `/connect` → **OpenClaude** in OpenCode to sign in, then pick an
 `open-claude/...` model in `/models`. oc-enhance's features are all on; turn them off,
@@ -61,5 +62,27 @@ oc-enhance follow the same "don't change vanilla OpenCode" rule.
   OpenCode's own tools; if a plugin fails, it disables itself.
 - **Portable.** Export and Import (in each view) move accounts, permissions and
   sign-ins to another computer in one passphrase-encrypted file.
+
+## Their own tools
+
+Plugins that run command-line tools bring their own: conda-forge packages that each plugin
+installs with Pixi into `~/.local/share/oc-<name>/tools` (once per version; older versions are
+removed automatically). A plugin puts them first on `PATH` only for the commands it handles, so
+those work the same on every computer and your own tools are never replaced. Nothing is
+installed system-wide.
+
+| Plugin | Its own tools | Size |
+|---|---|---|
+| oc-machine | `ssh`, `scp`, `sftp`, `rsync`, `socat` | about 50 MB |
+| oc-github | `git`, `gh`, `git-lfs`, `ssh` (for git) | about 280 MB |
+| oc-huggingface | `hf` (with hf-xet), `git`, `git-lfs` | about 330 MB |
+| oc-runpod | `ssh`, `scp`, `sftp`, `rsync` | about 45 MB |
+| oc-azure | the Azure CLI, `ssh`, `scp`, `sftp`, `rsync` | about 490 MB |
+| oc-enhance | `bsdtar` (to unpack its search engine) | about 25 MB |
+| oc-knowhow | `bsdtar` and `curl` (for reference downloads) | about 95 MB |
+
+The others need no command-line tools from your computer: oc-atlassian, oc-rhythms, oc-m365 and
+oc-google talk to their services directly, oc-claude runs the Claude Code that comes bundled with
+it, and oc-pixi uses the Pixi you already have.
 
 See each plugin's README for details, setup tips and limitations.

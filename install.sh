@@ -3,13 +3,15 @@
 #   ./install.sh                       # asks which plugins to install
 #   ./install.sh machine github azure  # installs these (names with or without the oc- prefix)
 #   ./install.sh all
-# Needs git and pixi (https://pixi.sh). Re-run any time to update.
+# Needs only Pixi (https://pixi.sh): git comes from conda-forge through `pixi exec`. Re-run any time to update.
 set -eu
 
 ALL="machine github huggingface atlassian rhythms runpod azure m365 google claude enhance knowhow pixi"
 BASE="${OC_PLUGINS_BASE:-https://github.com/p-w-rs}"
-DIR="$(cd "$(dirname "$0")" && pwd)"
-WHERE="${OC_PLUGINS_DIR:-$(dirname "$DIR")}"
+case "$0" in */*) DIR="${0%/*}" ;; *) DIR=. ;; esac
+DIR="$(cd "$DIR" && pwd)"
+WHERE="${OC_PLUGINS_DIR:-${DIR%/*}}"
+WHERE="${WHERE:-/}"
 
 describe() {
   case "$1" in
@@ -29,9 +31,9 @@ describe() {
   esac
 }
 
-for tool in git pixi; do
-  command -v "$tool" >/dev/null 2>&1 || { echo "Missing $tool. Install it first${tool = pixi && echo ': curl -fsSL https://pixi.sh/install.sh | sh' || echo ''}." >&2; exit 1; }
-done
+command -v pixi >/dev/null 2>&1 || { echo "Missing pixi. Install it first: curl -fsSL https://pixi.sh/install.sh | sh" >&2; exit 1; }
+# git from conda-forge, cached by Pixi after the first use; the computer's own git (if any) is not needed.
+git() { pixi exec --spec "git=2.*" -- git "$@"; }
 
 if [ "$#" -eq 0 ]; then
   echo "Which plugins? (space-separated names, or 'all')"
@@ -58,4 +60,4 @@ done
 
 echo
 if [ -n "$failed" ]; then echo "Failed:$failed (see the output above)"; exit 1; fi
-echo "Done. Restart OpenCode (or /reload), then open Settings to add accounts, or ask your agent to set them up."
+echo "Done. OpenCode picks up the changes by itself (or use /reload); then open Settings to add accounts, or ask your agent to set them up."
