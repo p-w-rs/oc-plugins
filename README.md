@@ -1,8 +1,8 @@
 # OpenCode plugins
 
 Plugins that let [OpenCode](https://opencode.ai) agents work with the systems you
-already use: your machines, GitHub, Hugging Face, Jira and Confluence, Rhythms, RunPod, Azure
-and Microsoft 365. Each one adds tools, a view in OpenCode (**Settings** and the
+already use: your machines, GitHub, Hugging Face, Jira and Confluence, Rhythms, RunPod, Migadu email,
+Azure and Microsoft 365. Each one adds tools, a view in OpenCode (**Settings** and the
 Review pane) and built-in know-how for agents, without changing how OpenCode
 itself works.
 
@@ -14,6 +14,7 @@ itself works.
 | [oc-atlassian](https://github.com/p-w-rs/oc-atlassian) | Search, read and update Jira issues and Confluence pages |
 | [oc-rhythms](https://github.com/p-w-rs/oc-rhythms) | Read and update OKRs, check-ins and documents in Rhythms |
 | [oc-runpod](https://github.com/p-w-rs/oc-runpod) | Manage RunPod pods, serverless and storage; SSH and rsync into pods |
+| [oc-migadu](https://github.com/p-w-rs/oc-migadu) | Manage Migadu email hosting: domains, mailboxes, aliases, identities, forwardings and rewrites; audits that keep it tidy (you enter the API key and any passwords yourself) |
 | [oc-azure](https://github.com/p-w-rs/oc-azure) | Use the Azure CLI with your sign-in; SSH into VMs; Entra ID, DevOps, AI |
 | [oc-m365](https://github.com/p-w-rs/oc-m365) | Outlook mail and calendar, Teams, OneDrive and SharePoint (your IT may need to approve access) |
 | [oc-google](https://github.com/p-w-rs/oc-google) | Google Drive files and sharing, and editing Google Docs, Sheets and Slides (you create your own Personal-mode Google sign-in client) |
@@ -81,8 +82,8 @@ installed system-wide.
 | oc-enhance | `bsdtar` (to unpack its search engine) | about 25 MB |
 | oc-knowhow | `bsdtar` and `curl` (for reference downloads) | about 95 MB |
 
-The others need no command-line tools from your computer: oc-atlassian, oc-rhythms, oc-m365 and
-oc-google talk to their services directly, oc-claude runs the Claude Code that comes bundled with
+The others need no command-line tools from your computer: oc-atlassian, oc-rhythms, oc-migadu, oc-m365
+and oc-google talk to their services directly, oc-claude runs the Claude Code that comes bundled with
 it, and oc-pixi uses the Pixi you already have.
 
 See each plugin's README for details, setup tips and limitations.
