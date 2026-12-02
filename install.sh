@@ -6,7 +6,7 @@
 # Needs only Pixi (https://pixi.sh): git comes from conda-forge through `pixi exec`. Re-run any time to update.
 set -eu
 
-ALL="machine github huggingface atlassian rhythms runpod migadu azure m365 google claude enhance knowhow pixi"
+ALL="machine github huggingface atlassian rhythms runpod migadu azure m365 google claude enhance knowhow pixi kakoune"
 BASE="${OC_PLUGINS_BASE:-https://github.com/p-w-rs}"
 case "$0" in */*) DIR="${0%/*}" ;; *) DIR=. ;; esac
 DIR="$(cd "$DIR" && pwd)"
@@ -29,6 +29,7 @@ describe() {
     enhance) echo "Task notes with Pause/Resume, reminders, top-of-mind cues, Word/Excel/PowerPoint/PDF, project search, shared terminals" ;;
     pixi) echo "Agents use Pixi for scripts and projects in any language; hints; bundled Pixi docs" ;;
     knowhow) echo "Expert know-how: data science, figures, ML, Odin, Zenoh/ROS 2/MCAP, C libraries; a private reference library with citations" ;;
+    kakoune) echo "Agents in Kakoune (with kakophony): see your selection, read unsaved buffers, edit through Kakoune's undo" ;;
   esac
 }
 

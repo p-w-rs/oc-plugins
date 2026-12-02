@@ -21,6 +21,7 @@ itself works.
 | [oc-claude](https://github.com/p-w-rs/oc-claude) | Use Claude models in OpenCode with your own Claude sign-in (`/connect` → OpenClaude). Unofficial; check your account's terms |
 | [oc-enhance](https://github.com/p-w-rs/oc-enhance) | Task notes with a Pause/Resume button (stops background commands, saves a notes checkpoint) and handoffs to colleagues; reminders agents set for themselves; top-of-mind cues so agents don't forget their tools in long chats; read Word, Excel, PowerPoint and PDF; search a project by meaning; shared terminals |
 | [oc-pixi](https://github.com/p-w-rs/oc-pixi) | Agents use Pixi instead of pip/uv/conda: scripts with their dependencies inside (Python, R, C++ …), workspaces for projects in any language, a hint whenever they bypass Pixi, and the full Pixi docs bundled. Skip it if your team doesn't use Pixi |
+| [oc-kakoune](https://github.com/p-w-rs/oc-kakoune) | Work in [Kakoune](https://kakoune.org) next to you (needs kakophony, which brings OpenCode into Kakoune): see your window and selection, read buffers with their unsaved changes, edit through Kakoune's undo |
 | [oc-knowhow](https://github.com/p-w-rs/oc-knowhow) | Expert know-how agents load when needed: statistics, experiment design and ablations, datasets, field-specific methods, gnuplot figures (2D/3D, interactive, animated), diagrams (D2, Graphviz, Mermaid, TikZ), ML training/deployment (TensorRT 11, Jetson) and GPU kernels, tensor compilers at the level of their source (Apache TVM, tinygrad, StableHLO, XLA, IREE) and tensor networks (ITensor), the seL4 microkernel (its API, Microkit, sDDF and what the proofs cover), Odin, Jai, robotics (Zenoh, ROS 2, MCAP, Rerun, MuJoCo, Isaac Sim, OpenCV) and C libraries, with tested examples; plus a private reference library they search and cite (free references download to your computer; add your own folders) |
 
 ## Install
@@ -84,6 +85,7 @@ installed system-wide.
 
 The others need no command-line tools from your computer: oc-atlassian, oc-rhythms, oc-migadu, oc-m365
 and oc-google talk to their services directly, oc-claude runs the Claude Code that comes bundled with
-it, and oc-pixi uses the Pixi you already have.
+it, oc-pixi uses the Pixi you already have, and oc-kakoune talks to the Kakoune sessions kakophony
+runs.
 
 See each plugin's README for details, setup tips and limitations.
